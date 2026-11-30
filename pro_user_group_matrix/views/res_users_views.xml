@@ -5,6 +5,11 @@
         <field name="model">res.users</field>
         <field name="inherit_id" ref="base.view_users_form"/>
         <field name="arch" type="xml">
+            <!-- The base form has two copies of the field: one for debug mode and one for normal mode.
+                 An xpath only changes its first match, so the same xpath is applied twice. -->
+            <xpath expr="//page[@name='access_rights']/field[@name='group_ids' and @widget='res_user_group_ids']" position="attributes">
+                <attribute name="widget">pro_user_group_matrix</attribute>
+            </xpath>
             <xpath expr="//page[@name='access_rights']/field[@name='group_ids' and @widget='res_user_group_ids']" position="attributes">
                 <attribute name="widget">pro_user_group_matrix</attribute>
             </xpath>
