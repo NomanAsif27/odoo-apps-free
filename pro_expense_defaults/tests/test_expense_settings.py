@@ -49,6 +49,7 @@ class TestExpenseSettings(TransactionCase):
         arch = self.env['hr.expense'].get_view(
             self.env.ref('hr_expense.hr_expense_view_form').id, 'form')['arch']
         self.assertIn('invisible="expense_hide_paid_by"', arch)
+        self.assertLess(arch.index('name="expense_ref"'), arch.index('class="oe_title"'))
 
     def test_settings_form_saves_both_options(self):
         with Form(self.env['res.config.settings']) as settings:
