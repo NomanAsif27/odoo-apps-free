@@ -25,3 +25,18 @@ msgstr "المصروف"
 #: model:ir.model.fields,field_description:pro_expense_defaults.field_hr_expense__expense_ref
 msgid "Expense ID"
 msgstr "رقم المصروف"
+
+#. module: pro_expense_defaults
+#: model:ir.model.fields,field_description:pro_expense_defaults.field_res_company__expense_default_company_paid
+#: model:ir.model.fields,field_description:pro_expense_defaults.field_res_config_settings__expense_default_company_paid
+#: model_terms:ir.ui.view,arch_db:pro_expense_defaults.res_config_settings_view_form_expense_defaults
+msgid "Company-Paid by Default"
+msgstr "مدفوع من الشركة افتراضيًا"
+
+#. module: pro_expense_defaults
+#: model:ir.model.fields,field_description:pro_expense_defaults.field_hr_expense__expense_hide_paid_by
+#: model:ir.model.fields,field_description:pro_expense_defaults.field_res_company__expense_hide_paid_by
+#: model:ir.model.fields,field_description:pro_expense_defaults.field_res_config_settings__expense_hide_paid_by
+#: model_terms:ir.ui.view,arch_db:pro_expense_defaults.res_config_settings_view_form_expense_defaults
+msgid "Hide Paid By"
+msgstr "إخفاء حقل \"مدفوع بواسطة\""

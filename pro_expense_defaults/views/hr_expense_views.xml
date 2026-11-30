@@ -5,14 +5,14 @@
         <field name="model">hr.expense</field>
         <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='payment_mode']" position="attributes">
-                <attribute name="invisible">True</attribute>
+            <xpath expr="//label[@for='payment_mode']" position="before">
+                <field name="expense_hide_paid_by" invisible="1"/>
             </xpath>
             <xpath expr="//label[@for='payment_mode']" position="attributes">
-                <attribute name="invisible">True</attribute>
+                <attribute name="invisible">expense_hide_paid_by</attribute>
             </xpath>
             <xpath expr="//div[@id='payment_mode']" position="attributes">
-                <attribute name="invisible">True</attribute>
+                <attribute name="invisible">expense_hide_paid_by</attribute>
             </xpath>
         </field>
     </record>
