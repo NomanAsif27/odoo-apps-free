@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_expense_view_form_hide_paid_by" model="ir.ui.view">
+        <field name="name">hr.expense.form.hide.paid.by</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_mode']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//label[@for='payment_mode']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//div[@id='payment_mode']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Base expense list: My Expenses, Expenses to Process and Reporting all inherit it. -->
+    <record id="hr_expense_view_list_expense_ref" model="ir.ui.view">
+        <field name="name">hr.expense.list.expense.ref</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_expenses_analysis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">id desc</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="expense_ref"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_expense_view_search_expense_ref" model="ir.ui.view">
+        <field name="name">hr.expense.search.expense.ref</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="expense_ref"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pro_expense_defaults
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-23 10:45+0000\n"
+"PO-Revision-Date: 2026-11-23 10:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pro_expense_defaults
+#: model:ir.model,name:pro_expense_defaults.model_hr_expense
+msgid "Expense"
+msgstr "المصروف"
+
+#. module: pro_expense_defaults
+#: model:ir.model.fields,field_description:pro_expense_defaults.field_hr_expense__expense_ref
+msgid "Expense ID"
+msgstr "رقم المصروف"

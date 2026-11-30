@@ -1,0 +1,97 @@
+/** @odoo-module **/
+
+import { patch } from "@web/core/utils/patch";
+import { _t } from "@web/core/l10n/translation";
+import { Record } from "@web/model/relational_model/record";
+import { FormController } from "@web/views/form/form_controller";
+
+function getMissingEditableFields(record) {
+    return [...record._unsetRequiredFields].filter(
+        (fieldName) =>
+            record.activeFields[fieldName] &&
+            !record._isInvisible(fieldName) &&
+            !record._isReadonly(fieldName)
+    );
+}
+
+function getFieldLabel(record, fieldName) {
+    return record.fields[fieldName]?.string || fieldName;
+}
+
+function escapeSelector(value) {
+    return CSS.escape(value);
+}
+
+function getFieldWidget(root, fieldName) {
+    return root.querySelector(`.o_field_widget[name="${escapeSelector(fieldName)}"]`);
+}
+
+function activateNotebookPage(root, archInfo, fieldName) {
+    const field = [...archInfo.xmlDoc.querySelectorAll("field[name]")].find(
+        (node) => node.getAttribute("name") === fieldName
+    );
+    const page = field?.closest("page");
+    if (!page) {
+        return;
+    }
+
+    const pageName = page.getAttribute("name");
+    const pageTitle = page.getAttribute("string");
+    const tabs = [...root.querySelectorAll(".o_notebook .nav-link[role='tab']")];
+    const tab = pageName
+        ? tabs.find((element) => element.getAttribute("name") === pageName)
+        : tabs.find((element) => element.textContent.trim() === pageTitle);
+    tab?.click();
+}
+
+function focusFirstInvalidField(controller) {
+    const record = controller.model.root;
+    const [fieldName] = getMissingEditableFields(record);
+    const root = controller.rootRef.el;
+    if (!fieldName || !root) {
+        return;
+    }
+
+    activateNotebookPage(root, controller.archInfo, fieldName);
+    requestAnimationFrame(() => {
+        const widget = getFieldWidget(root, fieldName);
+        if (!widget) {
+            return;
+        }
+        widget.scrollIntoView({ behavior: "smooth", block: "center" });
+        const input = widget.querySelector("input, textarea, select, [contenteditable='true'], button");
+        (input || widget).focus?.({ preventScroll: true });
+    });
+}
+
+patch(Record.prototype, {
+    _displayInvalidFieldNotification() {
+        const labels = getMissingEditableFields(this).map((fieldName) => getFieldLabel(this, fieldName));
+        if (!labels.length) {
+            return super._displayInvalidFieldNotification(...arguments);
+        }
+        const message =
+            labels.length === 1
+                ? _t("Please complete the required field: %s", labels[0])
+                : _t("Please complete the following required fields: %s", labels.join(", "));
+        return this.model.notification.add(message, { type: "danger" });
+    },
+});
+
+patch(FormController.prototype, {
+    async save() {
+        const saved = await super.save(...arguments);
+        if (saved === false) {
+            focusFirstInvalidField(this);
+        }
+        return saved;
+    },
+
+    async beforeExecuteActionButton() {
+        const saved = await super.beforeExecuteActionButton(...arguments);
+        if (saved === false) {
+            focusFirstInvalidField(this);
+        }
+        return saved;
+    },
+});

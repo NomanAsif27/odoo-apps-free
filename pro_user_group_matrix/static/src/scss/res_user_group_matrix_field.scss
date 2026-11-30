@@ -1,0 +1,126 @@
+.o_field_widget[name="group_ids"] .o_pro_group_matrix,
+.o_pro_group_matrix {
+    .o_pro_group_matrix_categories {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .o_pro_group_category {
+        border-top: 1px solid #d8dee8;
+        padding: 0.75rem 0 1rem;
+    }
+
+    .o_pro_group_category:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .o_pro_group_category_header {
+        margin-bottom: 0.85rem;
+
+        h4 {
+            margin: 0;
+            color: #314661;
+            font-size: 0.93rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+    }
+
+    .o_pro_group_category_body {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 4rem;
+        row-gap: 0;
+    }
+
+    .o_pro_group_column {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .o_pro_group_row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "main checkbox"
+            "help help";
+        align-items: center;
+        gap: 0.2rem 0.85rem;
+        min-height: 2rem;
+        padding: 0.18rem 0;
+        transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .o_pro_group_row_main {
+        grid-area: main;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: 0;
+    }
+
+    .o_pro_group_label {
+        color: #223247;
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+
+    .o_pro_group_checkbox {
+        grid-area: checkbox;
+        margin: 0;
+
+        .form-check-input {
+            cursor: pointer;
+        }
+
+        .form-check-label {
+            display: none;
+        }
+    }
+
+    .o_pro_group_badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.08rem 0.38rem;
+        border-radius: 999px;
+        background: #eef3f9;
+        color: #607086;
+        font-size: 0.7rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .o_pro_group_help {
+        grid-area: help;
+        padding-right: 1.8rem;
+        color: #7a889b;
+        font-size: 0.76rem;
+        line-height: 1.35;
+    }
+
+    .o_pro_group_row.o_is_active .o_pro_group_label {
+        color: #12263a;
+        font-weight: 500;
+    }
+
+    .o_pro_group_row.o_is_implied .o_pro_group_label,
+    .o_pro_group_row.o_is_implied .o_pro_group_help {
+        color: #6f7d90;
+    }
+
+    .o_pro_group_row.o_is_disjoint .o_pro_group_badge {
+        background: #fff0f0;
+        color: #b34747;
+    }
+
+    @media (max-width: 991.98px) {
+        .o_pro_group_category_body {
+            grid-template-columns: 1fr;
+            column-gap: 0;
+        }
+    }
+}
