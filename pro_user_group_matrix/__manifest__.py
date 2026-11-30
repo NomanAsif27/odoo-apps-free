@@ -1,15 +1,11 @@
 {
-    "name": "PRO User Group Matrix",
-    "version": "19.0.1.0.0",
-    "summary": "Checkbox-based access rights matrix for Odoo 19 users",
-    "description": """
-Render user access rights as grouped checkbox sections on the res.users form.
-This keeps the standard Odoo security model while replacing the selector-style
-widget with a clearer matrix layout for Community deployments.
-""",
-    "category": "Hidden",
-    "author": "Nauman Asif",
+    "name": "User Access Rights Matrix",
+    "version": "19.0.1.0.1",
+    "summary": "Show user access rights as a clear checkbox matrix, grouped by app, with inherited and conflicting rights marked",
+    "category": "Extra Tools",
+    "author": "Noman Asif",
     "website": "https://pronauman.com",
+    "support": "nauman6077@gmail.com",
     "license": "LGPL-3",
     "depends": [
         "base",
@@ -25,6 +21,7 @@ widget with a clearer matrix layout for Community deployments.
             "pro_user_group_matrix/static/src/scss/res_user_group_matrix_field.scss",
         ],
     },
+    "images": ["static/description/banner.png"],
     "installable": True,
     "application": False,
 }
