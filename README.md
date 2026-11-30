@@ -1,0 +1,33 @@
+# Free Odoo 19 Apps by Noman Asif
+
+Small, focused apps for **Odoo 19** (Community and Enterprise) that remove everyday friction for administrators, finance teams and users. All of them are free and licensed LGPL-3.
+
+| App | Technical name | What it does |
+|---|---|---|
+| **User Access Rights Matrix** | `pro_user_group_matrix` | Replaces the access-rights drop-downs on the user form with a checkbox matrix grouped by app. Inherited rights are ticked and labelled, and conflicting rights are flagged. |
+| **Required Field Helper** | `pro_web_validation` | When a form can't be saved, names every missing required field, opens the tab that holds the first one, scrolls to it and puts the cursor in it. |
+| **Expense ID & Defaults** | `pro_expense_defaults` | Gives every expense a sortable, searchable ID such as `EXP/00042`, and adds two per-company settings: start new expenses as company-paid, and hide the *Paid By* choice. |
+
+## Install
+
+1. Copy the app folders into your Odoo addons path, or add this repository to it.
+2. Restart Odoo and update the apps list.
+3. Install the apps from **Apps**.
+
+Each app has its own description page in `static/description/index.html` and its own tests (`odoo-bin --test-enable --test-tags /<technical name>`).
+
+## Also by the same author
+
+**GST Tax Invoice Pro**: compliant GST tax invoices from Odoo, with posting checks and GST totals.
+
+## Custom Odoo work
+
+I build custom Odoo modules, integrations, reports and fixes for Odoo Community and Enterprise, at a fixed price.
+
+- Email: nauman6077@gmail.com
+- WhatsApp: +966 57 010 7172
+- Portfolio: [pronauman.com](https://pronauman.com)
+
+## License
+
+LGPL-3. See [LICENSE](LICENSE).
