@@ -27,7 +27,6 @@ Each app has its own description page in `static/description/index.html` and its
 I build custom Odoo modules, integrations, reports and fixes for Odoo Community and Enterprise, at a fixed price.
 
 - Email: nauman6077@gmail.com
-- WhatsApp: +966 57 010 7172
 - Portfolio: [pronauman.com](https://pronauman.com)
 - Odoo Apps Store: [apps.odoo.com/apps/modules/browse?author=Noman Asif](https://apps.odoo.com/apps/modules/browse?author=Noman%20Asif)
 
