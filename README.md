@@ -2,6 +2,8 @@
 
 Small, focused apps for **Odoo 18** (Community and Enterprise) that remove everyday friction for administrators, finance teams and users. All of them are free and licensed LGPL-3.
 
+**[See all my apps on the Odoo Apps Store](https://apps.odoo.com/apps/modules/browse?author=Noman%20Asif)**
+
 | App | Technical name | What it does |
 |---|---|---|
 | **User Access Rights Matrix** | `pro_user_group_matrix` | Replaces the access-rights drop-downs on the user form with a checkbox matrix grouped by app. Inherited rights are ticked and labelled, and conflicting rights are flagged. |
@@ -27,6 +29,7 @@ I build custom Odoo modules, integrations, reports and fixes for Odoo Community 
 - Email: nauman6077@gmail.com
 - WhatsApp: +966 57 010 7172
 - Portfolio: [pronauman.com](https://pronauman.com)
+- Odoo Apps Store: [apps.odoo.com/apps/modules/browse?author=Noman Asif](https://apps.odoo.com/apps/modules/browse?author=Noman%20Asif)
 
 ## License
 
