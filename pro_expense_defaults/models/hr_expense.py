@@ -31,6 +31,10 @@ class HrExpense(models.Model):
         )
 
     def _company_paid_by_default(self, company_id=False):
+        # A mode given by the context wins: a line added to an expense report must keep the
+        # report's mode, because Odoo does not allow both modes in one report.
+        if self.env.context.get('default_payment_mode'):
+            return False
         company = self.env['res.company'].browse(company_id) if company_id else self.env.company
         return company.expense_default_company_paid
 

@@ -4,14 +4,19 @@
         <field name="name">res.users.form.pro.group.matrix</field>
         <field name="model">res.users</field>
         <field name="inherit_id" ref="base.view_users_form"/>
+        <!-- Applied before base.user_groups_view (priority 16). This app keeps that view as an empty
+             placeholder, so groups_id stays on the form, in normal and in debug mode. -->
+        <field name="priority">15</field>
         <field name="arch" type="xml">
-            <!-- The base form has two copies of the field: one for debug mode and one for normal mode.
-                 An xpath only changes its first match, so the same xpath is applied twice. -->
-            <xpath expr="//page[@name='access_rights']/field[@name='group_ids' and @widget='res_user_group_ids']" position="attributes">
-                <attribute name="widget">pro_user_group_matrix</attribute>
+            <xpath expr="//page[@name='access_rights']/field[@name='groups_id']" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not user_group_warning">
+                    <label for="user_group_warning" string="Access Rights Mismatch" class="text text-warning fw-bold"/>
+                    <field name="user_group_warning"/>
+                </div>
             </xpath>
-            <xpath expr="//page[@name='access_rights']/field[@name='group_ids' and @widget='res_user_group_ids']" position="attributes">
+            <xpath expr="//page[@name='access_rights']/field[@name='groups_id']" position="attributes">
                 <attribute name="widget">pro_user_group_matrix</attribute>
+                <attribute name="nolabel">1</attribute>
             </xpath>
         </field>
     </record>

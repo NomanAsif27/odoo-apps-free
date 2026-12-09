@@ -65,16 +65,25 @@ function focusFirstInvalidField(controller) {
 }
 
 patch(Record.prototype, {
-    _displayInvalidFieldNotification() {
+    _checkValidity(options = {}) {
+        if (!options.displayNotification) {
+            return super._checkValidity(...arguments);
+        }
+        const isValid = super._checkValidity({ ...options, displayNotification: false });
+        if (isValid) {
+            return isValid;
+        }
         const labels = getMissingEditableFields(this).map((fieldName) => getFieldLabel(this, fieldName));
         if (!labels.length) {
-            return super._displayInvalidFieldNotification(...arguments);
+            // Not a missing value (for example a badly formatted number): keep Odoo's own message.
+            return super._checkValidity(...arguments);
         }
         const message =
             labels.length === 1
                 ? _t("Please complete the required field: %s", labels[0])
                 : _t("Please complete the following required fields: %s", labels.join(", "));
-        return this.model.notification.add(message, { type: "danger" });
+        this._closeInvalidFieldsNotification = this.model.notification.add(message, { type: "danger" });
+        return isValid;
     },
 });
 

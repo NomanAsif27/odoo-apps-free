@@ -38,6 +38,24 @@ class TestExpenseSettings(TransactionCase):
         defaults = self.env['hr.expense'].default_get(['payment_mode'])
         self.assertEqual(defaults.get('payment_mode'), 'own_account')
 
+    def test_report_mode_from_context_wins(self):
+        # Lines added to an expense report get the report's mode through the context.
+        self.company.expense_default_company_paid = True
+        Expense = self.env['hr.expense'].with_context(default_payment_mode='own_account')
+        self.assertEqual(Expense.default_get(['payment_mode'])['payment_mode'], 'own_account')
+        expense = Expense.create({
+            'name': 'Taxi', 'employee_id': self.employee.id, 'product_id': self.product.id,
+            'total_amount_currency': 10.0})
+        self.assertEqual(expense.payment_mode, 'own_account')
+
+    def test_report_from_company_paid_expenses(self):
+        self.company.expense_default_company_paid = True
+        expenses = self._create() | self._create()
+        sheet = self.env['hr.expense.sheet'].create({
+            'name': 'Company Paid Report', 'employee_id': self.employee.id,
+            'expense_line_ids': [(6, 0, expenses.ids)]})
+        self.assertEqual(sheet.payment_mode, 'company_account')
+
     def test_paid_by_visibility_follows_setting(self):
         expense = self._create()
         self.company.expense_hide_paid_by = True

@@ -48,4 +48,20 @@ class TestExpenseRef(TransactionCase):
             self.env.ref('hr_expense.view_my_expenses_tree').id, 'list')['arch']
         self.assertIn('default_order="id desc"', arch)
         self.assertLess(arch.index('name="employee_id"'), arch.index('name="expense_ref"'))
-        self.assertLess(arch.index('name="expense_ref"'), arch.index('name="name"'))
+        self.assertLess(arch.index('name="expense_ref"'), arch.index('name="payment_mode"'))
+
+    def test_analysis_list_shows_reference(self):
+        arch = self.env['hr.expense'].get_view(
+            self.env.ref('hr_expense.hr_expense_view_expenses_analysis_tree').id, 'list')['arch']
+        self.assertIn('name="expense_ref"', arch)
+
+    def test_report_lines_show_reference(self):
+        arch = self.env['hr.expense.sheet'].get_view(
+            self.env.ref('hr_expense.view_hr_expense_sheet_form').id, 'form')['arch']
+        lines = arch[arch.index('name="expense_line_ids"'):]
+        self.assertLess(lines.index('name="expense_ref"'), lines.index('name="date"'))
+
+    def test_search_view_has_reference(self):
+        arch = self.env['hr.expense'].get_view(
+            self.env.ref('hr_expense.hr_expense_view_search').id, 'search')['arch']
+        self.assertIn('name="expense_ref"', arch)

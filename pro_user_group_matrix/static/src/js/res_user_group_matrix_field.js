@@ -12,7 +12,7 @@ class ProUserGroupMatrixField extends Component {
     static props = { ...standardFieldProps };
 
     get hierarchy() {
-        return this.props.record.data.view_group_hierarchy || {};
+        return this.props.record.data.group_matrix_hierarchy || {};
     }
 
     get groupsById() {
@@ -24,26 +24,17 @@ class ProUserGroupMatrixField extends Component {
     }
 
     get categories() {
+        // Odoo 18 stores the implied groups in groups_id as well, so the selection is
+        // split once per render into the rights that were ticked and the inherited ones.
+        this.selection = this.computeSelection();
+
         const baseCategories = [...(this.hierarchy.categories || [])]
             .map((category) => this.buildCategory(category))
             .filter(Boolean);
 
-        const uncategorizedPrivileges = Object.values(this.privilegesById)
-            .filter((privilege) => !privilege.category_id)
-            .sort((left, right) => (left.sequence || 0) - (right.sequence || 0))
-            .flatMap((privilege) => (privilege.group_ids || []).map((groupId) => this.decorateGroup(groupId)))
-            .filter(Boolean);
-
-        if (uncategorizedPrivileges.length) {
-            baseCategories.push({
-                id: "other",
-                name: _t("Other"),
-                groups: uncategorizedPrivileges,
-            });
-        }
-
-        const extraGroups = Object.values(this.groupsById)
-            .filter((group) => !group.privilege_id)
+        const extraGroups = (this.hierarchy.extra_group_ids || [])
+            .map((groupId) => this.groupsById[groupId])
+            .filter(Boolean)
             .sort((left, right) => left.name.localeCompare(right.name))
             .map((group) => this.decorateGroup(group.id))
             .filter(Boolean);
@@ -98,12 +89,10 @@ class ProUserGroupMatrixField extends Component {
         if (!group) {
             return false;
         }
-        const impliedBy = this.getExplicitIds().filter((selectedId) => {
-            if (selectedId === groupId) {
-                return false;
-            }
-            return this.getAllImpliedIds(selectedId).includes(groupId);
-        });
+        const { explicitIds, activeIds } = this.selection;
+        const impliedBy = [...explicitIds].filter(
+            (selectedId) => selectedId !== groupId && this.getAllImpliedIds(selectedId).includes(groupId)
+        );
 
         return {
             id: group.id,
@@ -111,34 +100,40 @@ class ProUserGroupMatrixField extends Component {
             comment: group.comment || "",
             privilegeId: group.privilege_id || privilege?.id || false,
             privilegeName: privilege?.name || "",
-            isExplicit: this.isExplicit(group.id),
-            isActive: this.isActive(group.id),
-            isImplied: !this.isExplicit(group.id) && impliedBy.length > 0,
+            isExplicit: explicitIds.has(group.id),
+            isActive: activeIds.has(group.id),
+            isImplied: !explicitIds.has(group.id) && impliedBy.length > 0,
             impliedByNames: impliedBy.map((selectedId) => this.groupsById[selectedId]?.name).filter(Boolean),
-            isDisjoint: this.hasDisjointConflict(group.id),
+            isDisjoint: this.hasDisjointConflict(group.id, activeIds),
         };
     }
 
-    getExplicitIds() {
+    getSelectedIds() {
         return [...(this.props.record.data[this.props.name]?.currentIds || [])];
     }
 
-    isExplicit(groupId) {
-        return this.getExplicitIds().includes(groupId);
-    }
-
-    isActive(groupId) {
-        if (this.isExplicit(groupId)) {
-            return true;
+    /**
+     * explicitIds: the selected groups that no other selected group implies (what was ticked).
+     * activeIds: the selected groups plus everything they imply, saved or not yet saved.
+     */
+    computeSelection(selectedIds = this.getSelectedIds()) {
+        const selected = new Set(selectedIds);
+        const impliedIds = new Set();
+        for (const groupId of selected) {
+            for (const impliedId of this.getAllImpliedIds(groupId)) {
+                if (impliedId !== groupId) {
+                    impliedIds.add(impliedId);
+                }
+            }
         }
-        return this.getExplicitIds().some((selectedId) =>
-            this.getAllImpliedIds(selectedId).includes(groupId)
-        );
+        const explicitIds = new Set([...selected].filter((groupId) => !impliedIds.has(groupId)));
+        const activeIds = new Set([...selected, ...impliedIds]);
+        return { explicitIds, activeIds };
     }
 
-    hasDisjointConflict(groupId) {
+    hasDisjointConflict(groupId, activeIds) {
         const disjointIds = this.groupsById[groupId]?.disjoint_ids || [];
-        return disjointIds.some((disjointId) => this.isActive(disjointId));
+        return disjointIds.some((disjointId) => activeIds.has(disjointId));
     }
 
     getAllImpliedIds(groupId) {
@@ -182,54 +177,38 @@ class ProUserGroupMatrixField extends Component {
     }
 
     onToggleGroup(groupId, checked) {
-        const selectedIds = new Set(this.getExplicitIds());
+        const selectedIds = new Set(this.getSelectedIds());
         if (checked) {
-            for (const impliedId of this.getAllImpliedIds(groupId)) {
-                if (impliedId !== groupId) {
-                    selectedIds.delete(impliedId);
-                }
-            }
             for (const disjointId of this.groupsById[groupId]?.disjoint_ids || []) {
                 selectedIds.delete(disjointId);
             }
             selectedIds.add(groupId);
         } else {
             selectedIds.delete(groupId);
+            // The lower levels of the same app were only there because of this right
+            // (Sales: Administrator brings Sales: All Documents), so they go with it,
+            // unless another ticked right still brings them.
+            const privilegeId = this.groupsById[groupId]?.privilege_id;
+            const sameAppIds = this.getAllImpliedIds(groupId).filter(
+                (impliedId) =>
+                    impliedId !== groupId &&
+                    privilegeId &&
+                    this.groupsById[impliedId]?.privilege_id === privilegeId
+            );
+            for (const impliedId of sameAppIds) {
+                selectedIds.delete(impliedId);
+            }
+            const { activeIds } = this.computeSelection([...selectedIds]);
+            for (const impliedId of sameAppIds) {
+                if (activeIds.has(impliedId)) {
+                    selectedIds.add(impliedId);
+                }
+            }
         }
 
-        const normalizedIds = this.normalizeSelection([...selectedIds], groupId);
         return this.props.record.update({
-            [this.props.name]: [x2ManyCommands.set(normalizedIds)],
+            [this.props.name]: [x2ManyCommands.set([...selectedIds])],
         });
-    }
-
-    normalizeSelection(selectedIds, preferredGroupId = false) {
-        const selected = new Set(selectedIds);
-
-        for (const groupId of [...selected]) {
-            const impliedIds = this.getAllImpliedIds(groupId);
-            for (const impliedId of impliedIds) {
-                if (impliedId !== groupId) {
-                    selected.delete(impliedId);
-                }
-            }
-        }
-
-        for (const groupId of [...selected]) {
-            const disjointIds = this.groupsById[groupId]?.disjoint_ids || [];
-            for (const disjointId of disjointIds) {
-                if (!selected.has(disjointId)) {
-                    continue;
-                }
-                if (groupId === preferredGroupId) {
-                    selected.delete(disjointId);
-                } else if (disjointId !== preferredGroupId && groupId > disjointId) {
-                    selected.delete(groupId);
-                }
-            }
-        }
-
-        return [...selected];
     }
 }
 
@@ -237,7 +216,7 @@ export const proUserGroupMatrixField = {
     component: ProUserGroupMatrixField,
     displayName: _t("User Group Matrix"),
     supportedTypes: ["many2many"],
-    fieldDependencies: [{ name: "view_group_hierarchy", type: "json", readonly: true }],
+    fieldDependencies: [{ name: "group_matrix_hierarchy", type: "json", readonly: true }],
     isEmpty: () => false,
 };
 

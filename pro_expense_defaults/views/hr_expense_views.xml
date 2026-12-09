@@ -22,7 +22,7 @@
         </field>
     </record>
 
-    <!-- Base expense list: My Expenses, Expenses to Process and Reporting all inherit it. -->
+    <!-- Base expense list: My Expenses and Reporting > Expenses Analysis both inherit it. -->
     <record id="hr_expense_view_list_expense_ref" model="ir.ui.view">
         <field name="name">hr.expense.list.expense.ref</field>
         <field name="model">hr.expense</field>
@@ -33,6 +33,18 @@
             </xpath>
             <xpath expr="//field[@name='employee_id']" position="after">
                 <field name="expense_ref"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The expense lines of an expense report, where expenses are approved and paid. -->
+    <record id="view_hr_expense_sheet_form_expense_ref" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.form.expense.ref</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='expense_line_ids']/list/field[@name='date']" position="before">
+                <field name="expense_ref" optional="show"/>
             </xpath>
         </field>
     </record>

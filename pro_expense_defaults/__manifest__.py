@@ -1,6 +1,6 @@
 {
     'name': 'Expense ID & Defaults',
-    'version': '19.0.1.2.0',
+    'version': '18.0.1.2.0',
     'category': 'Human Resources/Expenses',
     'summary': 'Sortable Expense ID on every expense, company-paid by default and an optional hidden Paid By',
     'author': 'Noman Asif',
