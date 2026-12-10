@@ -21,7 +21,7 @@
             "pro_user_group_matrix/static/src/scss/res_user_group_matrix_field.scss",
         ],
     },
-    "images": ["static/description/banner.png"],
+    "images": ["static/description/banner.gif"],
     "installable": True,
     "application": False,
 }
