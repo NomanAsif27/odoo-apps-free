@@ -1,6 +1,8 @@
-# Free Odoo 19 Apps by Noman Asif
+# Free Odoo 20 Apps by Noman Asif
 
-Small, focused apps for **Odoo 19** (Community and Enterprise) that remove everyday friction for administrators, finance teams and users. All of them are free and licensed LGPL-3.
+Small, focused apps for **Odoo 20** (Community and Enterprise) that remove everyday friction for administrators, finance teams and users. All of them are free and licensed LGPL-3.
+
+This is the `20.0` branch, for Odoo 20. Other Odoo versions are on their own branches (`19.0`, `18.0`).
 
 **[See all my apps on the Odoo Apps Store](https://apps.odoo.com/apps/modules/browse?author=Noman%20Asif)**
 

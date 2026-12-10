@@ -5,6 +5,9 @@ import { _t } from "@web/core/l10n/translation";
 import { Record } from "@web/model/relational_model/record";
 import { FormController } from "@web/views/form/form_controller";
 
+// Opening a notebook page renders asynchronously, so the field may need a few frames to appear.
+const FOCUS_ATTEMPTS = 10;
+
 function getMissingEditableFields(record) {
     return [...record._unsetRequiredFields].filter(
         (fieldName) =>
@@ -47,15 +50,26 @@ function activateNotebookPage(root, archInfo, fieldName) {
 function focusFirstInvalidField(controller) {
     const record = controller.model.root;
     const [fieldName] = getMissingEditableFields(record);
-    const root = controller.rootRef.el;
+    const root = controller.rootRef();
     if (!fieldName || !root) {
         return;
     }
 
-    activateNotebookPage(root, controller.archInfo, fieldName);
+    // The form disables its buttons, notebook tabs included, until the save attempt is over,
+    // so the tab is opened on the next frame.
+    requestAnimationFrame(() => {
+        activateNotebookPage(root, controller.archInfo, fieldName);
+        focusFieldWhenRendered(root, fieldName, FOCUS_ATTEMPTS);
+    });
+}
+
+function focusFieldWhenRendered(root, fieldName, attempts) {
     requestAnimationFrame(() => {
         const widget = getFieldWidget(root, fieldName);
         if (!widget) {
+            if (attempts > 1) {
+                focusFieldWhenRendered(root, fieldName, attempts - 1);
+            }
             return;
         }
         widget.scrollIntoView({ behavior: "smooth", block: "center" });
