@@ -16,7 +16,7 @@
             'pro_web_validation/static/tests/**/*',
         ],
     },
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/banner.gif'],
     'installable': True,
     'application': False,
     'auto_install': False,
