@@ -1,15 +1,15 @@
 import { _t } from "@web/core/l10n/translation";
-import { x2ManyCommands } from "@web/core/orm_service";
+import { x2ManyCommands } from "@web/core/orm_plugin";
 import { registry } from "@web/core/registry";
 import { CheckBox } from "@web/core/checkbox/checkbox";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 
-import { Component } from "@odoo/owl";
+import { Component, useProps } from "@odoo/owl";
 
 class ProUserGroupMatrixField extends Component {
     static template = "pro_user_group_matrix.UserGroupMatrixField";
     static components = { CheckBox };
-    static props = { ...standardFieldProps };
+    props = useProps({ ...standardFieldProps });
 
     get hierarchy() {
         return this.props.record.data.view_group_hierarchy || {};

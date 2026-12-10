@@ -1,6 +1,6 @@
 # User Access Rights Matrix
 
-Replaces the selector-style `group_ids` widget on the Odoo 19 user form with a
+Replaces the selector-style `group_ids` widget on the Odoo 20 user form with a
 checkbox matrix grouped by app.
 
 - No Odoo core files are modified, and the standard `res.users` security model is unchanged.

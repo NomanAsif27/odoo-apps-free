@@ -4,10 +4,10 @@
     <t t-name="pro_user_group_matrix.UserGroupMatrixField">
         <div class="o_pro_group_matrix">
             <div class="o_pro_group_matrix_categories">
-                <t t-foreach="categories" t-as="category" t-key="category.id">
+                <t t-foreach="this.categories" t-as="category" t-key="category.id">
                     <section class="o_pro_group_category">
                         <header class="o_pro_group_category_header">
-                            <h4 t-esc="category.name"/>
+                            <h4 t-out="category.name"/>
                         </header>
                         <div class="o_pro_group_category_body">
                             <t t-foreach="category.columns" t-as="column" t-key="column_index">
@@ -15,16 +15,16 @@
                                     <t t-foreach="column" t-as="group" t-key="group.id">
                                         <div class="o_pro_group_row" t-att-class="{'o_is_active': group.isActive, 'o_is_implied': group.isImplied, 'o_is_disjoint': group.isDisjoint}">
                                             <div class="o_pro_group_row_main">
-                                                <span class="o_pro_group_label" t-esc="group.name"/>
-                                                <span t-if="getBadgeLabel(group)" class="o_pro_group_badge" t-esc="getBadgeLabel(group)"/>
+                                                <span class="o_pro_group_label" t-out="group.name"/>
+                                                <span t-if="this.getBadgeLabel(group)" class="o_pro_group_badge" t-out="this.getBadgeLabel(group)"/>
                                             </div>
                                             <CheckBox
                                                 value="group.isActive"
-                                                disabled="isDisabled(group)"
+                                                disabled="this.isDisabled(group)"
                                                 className="'o_pro_group_checkbox'"
-                                                onChange.bind="(checked) => this.onToggleGroup(group.id, checked)"
+                                                onChange="(checked) => this.onToggleGroup(group.id, checked)"
                                             />
-                                            <div t-if="getHelpText(group)" class="o_pro_group_help" t-esc="getHelpText(group)"/>
+                                            <div t-if="this.getHelpText(group)" class="o_pro_group_help" t-out="this.getHelpText(group)"/>
                                         </div>
                                     </t>
                                 </div>
