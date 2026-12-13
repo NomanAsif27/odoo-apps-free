@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="whatsapp_chat_wizard_form" model="ir.ui.view">
+        <field name="name">whatsapp.chat.wizard.form</field>
+        <field name="model">whatsapp.chat.wizard</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Chat">
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <field name="can_log" invisible="1"/>
+                <group>
+                    <field name="record_name" string="For" invisible="not record_name"/>
+                    <field name="template_id" options="{'no_create': True, 'no_open': True}"
+                           invisible="not res_model"/>
+                    <field name="partner_id" options="{'no_create': True}"/>
+                    <field name="phone" placeholder="+1 555 0100"/>
+                </group>
+                <label for="message" class="fw-bold"/>
+                <field name="message" placeholder="Write the message WhatsApp opens with..."
+                       class="o_whatsapp_chat_message" nolabel="1"/>
+                <group>
+                    <field name="log_note" invisible="not can_log"/>
+                </group>
+                <div class="text-muted small">
+                    WhatsApp opens in a new tab: on your phone, in WhatsApp Desktop or on WhatsApp Web.
+                    You press Send there.
+                </div>
+                <footer>
+                    <button name="action_open_chat" type="object" string="Open WhatsApp"
+                            class="btn-primary" icon="oi_whatsapp" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_whatsapp_chat_wizard" model="ir.actions.act_window">
+        <field name="name">WhatsApp Chat</field>
+        <field name="res_model">whatsapp.chat.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="whatsapp_chat_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

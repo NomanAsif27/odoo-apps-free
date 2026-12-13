@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_whatsapp_chat_template_user,whatsapp.chat.template user,whatsapp.chat.template,base.group_user,r,
+access_whatsapp_chat_template_manager,whatsapp.chat.template manager,whatsapp.chat.template,base.group_system,crud,
+access_whatsapp_chat_wizard_user,whatsapp.chat.wizard user,whatsapp.chat.wizard,base.group_user,cru,

@@ -11,6 +11,7 @@ This is the `20.0` branch, for Odoo 20. Other Odoo versions are on their own bra
 | **User Access Rights Matrix** | `pro_user_group_matrix` | Replaces the access-rights drop-downs on the user form with a checkbox matrix grouped by app. Inherited rights are ticked and labelled, and conflicting rights are flagged. |
 | **Required Field Helper** | `pro_web_validation` | When a form can't be saved, names every missing required field, opens the tab that holds the first one, scrolls to it and puts the cursor in it. |
 | **Expense ID & Defaults** | `pro_expense_defaults` | Gives every expense a sortable, searchable ID such as `EXP/00042`, and adds two per-company settings: start new expenses as company-paid, and hide the *Paid By* choice. |
+| **WhatsApp Click to Chat** | `pro_whatsapp_click_to_chat` | A WhatsApp button on contacts and ready-made messages in the Action menu of any record. Opens WhatsApp with the customer's number and the message filled in from the record, and notes the chat in the chatter. No Meta account or API needed. |
 
 ## Install
 
@@ -23,6 +24,8 @@ Each app has its own description page in `static/description/index.html` and its
 ## Also by the same author
 
 **GST Tax Invoice Pro**: compliant GST tax invoices from Odoo, with posting checks and GST totals.
+
+**WhatsApp Cloud API Connector**: send WhatsApp messages from inside Odoo, with a shared team Inbox for replies and approved templates with delivery and read ticks.
 
 ## Custom Odoo work
 
