@@ -1,6 +1,6 @@
 {
     'name': 'Required Field Helper',
-    'version': '18.0.1.0.1',
+    'version': '18.0.1.0.2',
     'summary': 'Name the missing required fields when a form cannot be saved, and jump straight to the first one',
     'category': 'Extra Tools',
     'author': 'Noman Asif',
