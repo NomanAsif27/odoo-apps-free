@@ -5,6 +5,10 @@ import { _t } from "@web/core/l10n/translation";
 import { Record } from "@web/model/relational_model/record";
 import { FormController } from "@web/views/form/form_controller";
 
+// Opening a notebook page renders asynchronously (a heavy tab can take a few frames),
+// so the field is looked up again on the next frames until it is there.
+const FOCUS_ATTEMPTS = 10;
+
 function getMissingEditableFields(record) {
     return [...record._unsetRequiredFields].filter(
         (fieldName) =>
@@ -53,9 +57,16 @@ function focusFirstInvalidField(controller) {
     }
 
     activateNotebookPage(root, controller.archInfo, fieldName);
+    focusFieldWhenRendered(root, fieldName, FOCUS_ATTEMPTS);
+}
+
+function focusFieldWhenRendered(root, fieldName, attempts) {
     requestAnimationFrame(() => {
         const widget = getFieldWidget(root, fieldName);
         if (!widget) {
+            if (attempts > 1) {
+                focusFieldWhenRendered(root, fieldName, attempts - 1);
+            }
             return;
         }
         widget.scrollIntoView({ behavior: "smooth", block: "center" });
