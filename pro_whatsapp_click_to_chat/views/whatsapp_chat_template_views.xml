@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="whatsapp_chat_template_list" model="ir.ui.view">
+        <field name="name">whatsapp.chat.template.list</field>
+        <field name="model">whatsapp.chat.template</field>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Messages">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="body"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="whatsapp_chat_template_form" model="ir.ui.view">
+        <field name="name">whatsapp.chat.template.form</field>
+        <field name="model">whatsapp.chat.template</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Message">
+                <header>
+                    <button name="action_add_to_menu" type="object" string="Add to Action menu"
+                            class="btn-primary" invisible="binding_action_id or not id"/>
+                    <button name="action_remove_from_menu" type="object" string="Remove from Action menu"
+                            invisible="not binding_action_id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Payment reminder"/></h1>
+                    </div>
+                    <group>
+                        <field name="model_id" options="{'no_create': True}"/>
+                        <field name="model" invisible="1"/>
+                        <field name="binding_action_id" invisible="not binding_action_id"/>
+                    </group>
+                    <label for="body"/>
+                    <field name="body" nolabel="1"
+                           placeholder="Hello {{ object.name }}, ..."/>
+                    <div class="text-muted small mt-2">
+                        Placeholders are filled in from the record: {{ object.name }} for its name,
+                        {{ object.partner_id.name }} for the customer of a quotation or invoice,
+                        {{ user.name }} for you. The text can still be changed before the chat opens.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="whatsapp_chat_template_search" model="ir.ui.view">
+        <field name="name">whatsapp.chat.template.search</field>
+        <field name="model">whatsapp.chat.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_model" string="Applies to" context="{'group_by': 'model_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_whatsapp_chat_template" model="ir.actions.act_window">
+        <field name="name">WhatsApp Messages</field>
+        <field name="res_model">whatsapp.chat.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Write a ready-made WhatsApp message</p>
+            <p>Pick the kind of record it is for, write the text with placeholders such as
+               {{ object.name }}, and add it to the Action menu of those records.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_whatsapp_chat_template" name="WhatsApp Messages"
+              parent="contacts.res_partner_menu_config" action="action_whatsapp_chat_template"
+              groups="base.group_system" sequence="40"/>
+</odoo>
