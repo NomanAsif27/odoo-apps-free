@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One client action per report. The client action reads the report key from params. -->
+    <record id="action_profit_loss" model="ir.actions.client">
+        <field name="name">Profit and Loss</field>
+        <field name="tag">pro_accounting_report_lite</field>
+        <field name="params" eval="{'report': 'profit_loss'}"/>
+    </record>
+    <record id="action_balance_sheet" model="ir.actions.client">
+        <field name="name">Balance Sheet</field>
+        <field name="tag">pro_accounting_report_lite</field>
+        <field name="params" eval="{'report': 'balance_sheet'}"/>
+    </record>
+    <record id="action_trial_balance" model="ir.actions.client">
+        <field name="name">Trial Balance</field>
+        <field name="tag">pro_accounting_report_lite</field>
+        <field name="params" eval="{'report': 'trial_balance'}"/>
+    </record>
+
+    <!-- Community shows "Statement Reports" only with full accounting features;
+         let the Invoicing administrator see it too. -->
+    <record id="account.account_reports_legal_statements_menu" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('account.group_account_manager'))]"/>
+    </record>
+
+    <menuitem id="menu_profit_loss" name="Profit and Loss" action="action_profit_loss"
+              parent="account.account_reports_legal_statements_menu" sequence="10"
+              groups="account.group_account_readonly,account.group_account_manager"/>
+    <menuitem id="menu_balance_sheet" name="Balance Sheet" action="action_balance_sheet"
+              parent="account.account_reports_legal_statements_menu" sequence="20"
+              groups="account.group_account_readonly,account.group_account_manager"/>
+    <menuitem id="menu_trial_balance" name="Trial Balance" action="action_trial_balance"
+              parent="account.account_reports_legal_statements_menu" sequence="30"
+              groups="account.group_account_readonly,account.group_account_manager"/>
+</odoo>

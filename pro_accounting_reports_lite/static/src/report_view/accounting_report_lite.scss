@@ -1,0 +1,167 @@
+.o_pro_lite {
+    .o_pro_lite_title {
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .o_pro_lite_menu {
+        top: 100%;
+        left: 0;
+        min-width: 15rem;
+        max-height: 26rem;
+        overflow-y: auto;
+        z-index: 20;
+
+        .dropdown-item.active {
+            font-weight: 600;
+        }
+    }
+
+    .o_pro_lite_search {
+        width: 14rem;
+    }
+
+    .o_pro_lite_loading {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 4rem;
+        font-size: 1.6rem;
+        color: $o-gray-500;
+        background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .o_pro_lite_table {
+        font-variant-numeric: tabular-nums;
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background-color: $o-view-background-color;
+            border-bottom: 2px solid $o-gray-300;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .o_pro_lite_subname {
+            font-weight: 400;
+            font-size: 0.8em;
+            color: $o-gray-600;
+        }
+
+        th.o_pro_lite_name_col {
+            min-width: 22rem;
+        }
+
+        td {
+            padding-top: 0.35rem;
+            padding-bottom: 0.35rem;
+        }
+
+        .o_pro_lite_caret {
+            display: inline-block;
+            width: 1rem;
+            color: $o-gray-600;
+        }
+
+        .o_pro_lite_open {
+            visibility: hidden;
+            padding: 0 0.25rem;
+            line-height: 1;
+        }
+
+        tr:hover .o_pro_lite_open {
+            visibility: visible;
+        }
+
+        tr.o_pro_lite_clickable {
+            cursor: pointer;
+
+            &:hover td {
+                background-color: $o-gray-100;
+            }
+        }
+
+        @for $level from 0 through 4 {
+            tr.o_pro_lite_level_#{$level} td.o_pro_lite_name {
+                padding-left: 0.75rem + $level * 1.4rem;
+            }
+        }
+
+        tr.o_pro_lite_line_section td,
+        tr.o_pro_lite_level_0.o_pro_lite_line_account td,
+        tr.o_pro_lite_level_0.o_pro_lite_line_partner td {
+            font-weight: 600;
+        }
+
+        tr.o_pro_lite_line_section.o_pro_lite_level_0 td {
+            background-color: $o-gray-100;
+            text-transform: none;
+        }
+
+        tr.o_pro_lite_line_total td {
+            font-weight: 700;
+            border-top: 1px solid $o-gray-400;
+        }
+
+        tr.o_pro_lite_line_initial td,
+        tr.o_pro_lite_line_more td {
+            color: $o-gray-600;
+            font-style: italic;
+        }
+
+        tr.o_pro_lite_line_item td {
+            font-size: 0.92em;
+        }
+    }
+}
+
+.o_pro_lite_badge {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    border-radius: 0.6rem;
+    background-color: #fdf0d5;
+    color: #8a5a00;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+.o_pro_lite {
+    .o_pro_lite_switch:hover .o_pro_lite_title {
+        text-decoration: underline;
+    }
+
+    .o_pro_lite_report_menu {
+        min-width: 17rem;
+    }
+
+    .o_pro_lite_locked {
+        color: $o-gray-600;
+
+        &.dropdown-item {
+            color: $o-gray-600;
+        }
+    }
+
+    .o_pro_lite_table {
+        .o_pro_lite_open .o_pro_lite_badge {
+            font-size: 0.6rem;
+        }
+    }
+}
+
+.o_pro_lite_dialog_list {
+    columns: 2;
+    padding-left: 1.2rem;
+
+    li {
+        margin-bottom: 0.15rem;
+    }
+}
