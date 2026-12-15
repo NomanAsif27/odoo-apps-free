@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_accounting_report" model="report.paperformat">
+        <field name="name">Accounting Report Lite (landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_spacing">12</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- One record per report so the PDF file is named after the report. -->
+    <template id="report_pdf_profit_loss"><t t-call="pro_accounting_reports_lite.report_accounting_pdf"/></template>
+    <record id="action_report_pdf_profit_loss" model="ir.actions.report">
+        <field name="name">Profit and Loss</field>
+        <field name="model">pro.accounting.report.lite</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pro_accounting_reports_lite.report_pdf_profit_loss</field>
+        <field name="paperformat_id" ref="paperformat_accounting_report"/>
+    </record>
+    <template id="report_pdf_balance_sheet"><t t-call="pro_accounting_reports_lite.report_accounting_pdf"/></template>
+    <record id="action_report_pdf_balance_sheet" model="ir.actions.report">
+        <field name="name">Balance Sheet</field>
+        <field name="model">pro.accounting.report.lite</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pro_accounting_reports_lite.report_pdf_balance_sheet</field>
+        <field name="paperformat_id" ref="paperformat_accounting_report"/>
+    </record>
+    <template id="report_pdf_trial_balance"><t t-call="pro_accounting_reports_lite.report_accounting_pdf"/></template>
+    <record id="action_report_pdf_trial_balance" model="ir.actions.report">
+        <field name="name">Trial Balance</field>
+        <field name="model">pro.accounting.report.lite</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pro_accounting_reports_lite.report_pdf_trial_balance</field>
+        <field name="paperformat_id" ref="paperformat_accounting_report"/>
+    </record>
+
+    <template id="report_accounting_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <h3 class="mb-1" t-out="report['title']"/>
+                    <div class="text-muted mb-3">
+                        <span t-out="report['subtitle']"/>
+                        <span> | </span>
+                        <span t-out="report['companies']"/>
+                    </div>
+                    <table class="table table-sm table-borderless" style="font-size:13px;width:100%;font-family:Arial,Helvetica,sans-serif">
+                        <thead>
+                            <tr style="border-bottom:1.5px solid #555555">
+                                <th/>
+                                <t t-foreach="report['columns']" t-as="column">
+                                    <th t-att-class="'text-end text-nowrap' if column['type'] in ('monetary', 'number', 'percentage') else 'text-nowrap'">
+                                        <div t-out="column['name']"/>
+                                        <div t-if="column['subname']" class="text-muted fw-normal" style="font-size:10.5px" t-out="column['subname']"/>
+                                    </th>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report['lines']" t-as="line">
+                                <t t-set="strong" t-value="line['kind'] == 'total' or (line['level'] == 0 and line['kind'] in ('section', 'account', 'partner'))"/>
+                                <tr t-att-style="'border-top:1.5px solid #555555' if line['kind'] == 'total' else 'border-bottom:1px solid #e3e3e3'">
+                                    <t t-set="weight" t-value="'font-weight:bold;color:#000000;' if strong else 'color:#333333;'"/>
+                                    <td t-att-style="weight + 'padding-left:%spx' % (4 + 16 * line['level'])" t-out="line['name']"/>
+                                    <t t-foreach="line['display']" t-as="cell">
+                                        <td t-att-class="'text-end text-nowrap' if report['columns'][cell_index]['type'] in ('monetary', 'number', 'percentage') else 'text-nowrap'"
+                                            t-att-style="weight" t-out="cell"/>
+                                    </t>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
