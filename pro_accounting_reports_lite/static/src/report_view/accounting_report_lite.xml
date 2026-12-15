@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pro_accounting_reports_lite.ProBadge">
+        <span class="o_pro_lite_badge ms-1">PRO</span>
+    </t>
+
+    <t t-name="pro_accounting_reports_lite.AccountingReport">
+        <div class="o_action o_pro_lite h-100 d-flex flex-column bg-view">
+            <div class="o_pro_lite_header border-bottom px-4 pt-3 pb-2" t-if="report">
+                <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                    <div>
+                        <!-- Report switcher: the three reports of this app, then the full version's. -->
+                        <div class="o_pro_lite_dropdown position-relative d-inline-block">
+                            <button class="btn btn-link p-0 text-reset text-decoration-none o_pro_lite_switch" t-on-click="() => this.toggleDropdown('reports')">
+                                <h2 class="o_pro_lite_title mb-0 d-inline" t-esc="report.title"/>
+                                <i class="fa fa-caret-down ms-2 text-muted"/>
+                            </button>
+                            <div t-if="state.open === 'reports'" class="o_pro_lite_menu o_pro_lite_report_menu dropdown-menu show">
+                                <t t-foreach="freeReports" t-as="item" t-key="item.key">
+                                    <button t-attf-class="dropdown-item o_pro_lite_report_{{item.key}} {{item.key === report.key ? 'active' : ''}}"
+                                            t-on-click="() => this.openReport(item)" t-esc="item.name"/>
+                                </t>
+                                <div class="dropdown-divider"/>
+                                <t t-foreach="proReports" t-as="item" t-key="item.key">
+                                    <button t-attf-class="dropdown-item o_pro_lite_locked o_pro_lite_report_{{item.key}}"
+                                            t-on-click="(ev) => this.showPro(item.key, ev)">
+                                        <i class="fa fa-lock fa-fw me-1"/><t t-esc="item.name"/><t t-call="pro_accounting_reports_lite.ProBadge"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="text-muted small">
+                            <span t-esc="report.subtitle"/>
+                            <span class="mx-1">|</span>
+                            <span t-esc="report.companies"/>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-secondary o_pro_lite_pdf" t-on-click="printPdf">
+                            <i class="fa fa-file-pdf-o me-1"/>PDF
+                        </button>
+                        <button class="btn btn-secondary o_pro_lite_locked o_pro_lite_xlsx" t-on-click="(ev) => this.showPro('excel', ev)">
+                            <i class="fa fa-file-excel-o me-1"/>Excel<t t-call="pro_accounting_reports_lite.ProBadge"/>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="o_pro_lite_filters d-flex flex-wrap align-items-center gap-2 mt-3">
+                    <!-- Date -->
+                    <div class="o_pro_lite_dropdown position-relative">
+                        <button class="btn btn-light border o_pro_lite_date_button" t-on-click="() => this.toggleDropdown('date')">
+                            <i class="fa fa-calendar me-1"/>
+                            <span t-esc="dateButtonLabel"/>
+                            <i class="fa fa-caret-down ms-1"/>
+                        </button>
+                        <div t-if="state.open === 'date' or state.open === 'date_custom'" class="o_pro_lite_menu dropdown-menu show">
+                            <t t-foreach="report.filters.date" t-as="filter" t-key="filter">
+                                <button t-attf-class="dropdown-item o_pro_lite_date_{{filter}} {{options.date_filter === filter ? 'active' : ''}}"
+                                        t-on-click="() => this.setDateFilter(filter)" t-esc="dateLabels[filter]"/>
+                            </t>
+                            <div t-if="state.open === 'date_custom' or options.date_filter === 'custom'" class="px-3 pt-2 pb-1">
+                                <div t-if="!report.filters.single_date" class="mb-2">
+                                    <label class="form-label small mb-0">From</label>
+                                    <input type="date" class="form-control form-control-sm o_pro_lite_from" t-model="state.customFrom"/>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small mb-0" t-esc="report.filters.single_date ? 'As of' : 'To'"/>
+                                    <input type="date" class="form-control form-control-sm o_pro_lite_to" t-model="state.customTo"/>
+                                </div>
+                                <button class="btn btn-primary btn-sm w-100 o_pro_lite_apply_dates" t-on-click="applyCustomDates">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full version filters -->
+                    <button t-if="report.key !== 'trial_balance'" class="btn btn-light border o_pro_lite_locked o_pro_lite_comparison_button"
+                            t-on-click="(ev) => this.showPro('comparison', ev)">
+                        <i class="fa fa-columns me-1"/>Compare<t t-call="pro_accounting_reports_lite.ProBadge"/>
+                    </button>
+                    <button class="btn btn-light border o_pro_lite_locked o_pro_lite_journal_button" t-on-click="(ev) => this.showPro('journals', ev)">
+                        <i class="fa fa-book me-1"/>Journals<t t-call="pro_accounting_reports_lite.ProBadge"/>
+                    </button>
+
+                    <!-- Options -->
+                    <div class="o_pro_lite_dropdown position-relative">
+                        <button class="btn btn-light border o_pro_lite_options_button" t-on-click="() => this.toggleDropdown('options')">
+                            <i class="fa fa-sliders me-1"/>Options<i class="fa fa-caret-down ms-1"/>
+                        </button>
+                        <div t-if="state.open === 'options'" class="o_pro_lite_menu dropdown-menu show">
+                            <button class="dropdown-item o_pro_lite_include_draft" t-on-click="() => this.toggleOption('include_draft')">
+                                <i t-attf-class="fa fa-fw {{options.include_draft ? 'fa-check-square-o' : 'fa-square-o'}} me-1"/>Include draft entries
+                            </button>
+                            <button class="dropdown-item o_pro_lite_hide_zero" t-on-click="() => this.toggleOption('hide_zero')">
+                                <i t-attf-class="fa fa-fw {{options.hide_zero ? 'fa-check-square-o' : 'fa-square-o'}} me-1"/>Hide lines at zero
+                            </button>
+                        </div>
+                    </div>
+
+                    <button t-if="anyUnfoldable" class="btn btn-light border o_pro_lite_unfold_all" t-on-click="toggleUnfoldAll">
+                        <i t-attf-class="fa {{options.unfold_all ? 'fa-compress' : 'fa-expand'}} me-1"/>
+                        <t t-if="options.unfold_all">Fold all</t>
+                        <t t-else="">Unfold all</t>
+                    </button>
+
+                    <div class="ms-auto o_pro_lite_search">
+                        <input type="search" class="form-control" placeholder="Search lines" t-model="state.search"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_pro_lite_body flex-grow-1 overflow-auto position-relative" t-if="report">
+                <div t-if="state.loading" class="o_pro_lite_loading"><i class="fa fa-circle-o-notch fa-spin"/></div>
+                <table class="table table-sm o_pro_lite_table mb-0">
+                    <thead>
+                        <tr>
+                            <th class="o_pro_lite_name_col"/>
+                            <t t-foreach="report.columns" t-as="column" t-key="column_index">
+                                <th t-att-class="column.type === 'monetary' ? 'text-end' : ''">
+                                    <div t-esc="column.name"/>
+                                    <div t-if="column.subname" class="o_pro_lite_subname" t-esc="column.subname"/>
+                                </th>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="visibleLines" t-as="line" t-key="line.id">
+                            <tr t-att-class="lineClass(line)" t-att-data-line-id="line.id" t-on-click="() => this.onLineClick(line)">
+                                <td class="o_pro_lite_name">
+                                    <span class="o_pro_lite_caret">
+                                        <i t-if="line.unfoldable" t-attf-class="fa {{line.unfolded ? 'fa-caret-down' : 'fa-caret-right'}}"/>
+                                    </span>
+                                    <span t-esc="line.name"/>
+                                    <button t-if="line.locked" class="btn btn-link btn-sm o_pro_lite_open"
+                                            title="Open journal items (full version)" t-on-click="(ev) => this.showPro('drill_down', ev)">
+                                        <i class="fa fa-external-link"/><t t-call="pro_accounting_reports_lite.ProBadge"/>
+                                    </button>
+                                </td>
+                                <t t-foreach="line.display" t-as="cell" t-key="cell_index">
+                                    <td t-att-class="cellClass(cell_index)" t-esc="cell"/>
+                                </t>
+                            </tr>
+                        </t>
+                        <tr t-if="!visibleLines.length">
+                            <td t-att-colspan="report.columns.length + 1" class="text-center text-muted py-5">
+                                No journal items for these filters.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="pro_accounting_reports_lite.ProFeatureDialog">
+        <Dialog title="feature.name" size="'md'">
+            <div class="o_pro_lite_dialog">
+                <p class="mb-3">
+                    <span class="o_pro_lite_badge me-2">PRO</span>
+                    <t t-esc="feature.text"/>
+                </p>
+                <p class="mb-2">
+                    It is part of <strong>Accounting Reports for Community</strong>, the full version of this app.
+                    It also has:
+                </p>
+                <ul class="o_pro_lite_dialog_list mb-3">
+                    <t t-foreach="others" t-as="name" t-key="name">
+                        <li t-esc="name"/>
+                    </t>
+                </ul>
+                <p class="text-muted small mb-0">
+                    A one-time purchase on the Odoo Apps Store. Install it and these menus are replaced by the full
+                    reports: nothing to set up again.
+                </p>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_pro_lite_get_pro" t-on-click="openStore">
+                    See the full version
+                </button>
+                <button class="btn btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

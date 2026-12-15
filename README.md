@@ -10,6 +10,7 @@ Small, focused apps for **Odoo 19** (Community and Enterprise) that remove every
 | **Required Field Helper** | `pro_web_validation` | When a form can't be saved, names every missing required field, opens the tab that holds the first one, scrolls to it and puts the cursor in it. |
 | **Expense ID & Defaults** | `pro_expense_defaults` | Gives every expense a sortable, searchable ID such as `EXP/00042`, and adds two per-company settings: start new expenses as company-paid, and hide the *Paid By* choice. |
 | **WhatsApp Click to Chat** | `pro_whatsapp_click_to_chat` | A WhatsApp button on contacts and ready-made messages in the Action menu of any record. Opens WhatsApp with the customer's number and the message filled in from the record, and notes the chat in the chatter. No Meta account or API needed. |
+| **Accounting Reports Lite for Community** | `pro_accounting_reports_lite` | The Profit and Loss, Balance Sheet and Trial Balance for Odoo Community: pick the period, unfold a section to its accounts and print it to PDF. The paid *Accounting Reports for Community* adds ledgers, aged balances, tax reports and bank reconciliation. |
 
 ## Install
 
